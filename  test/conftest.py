@@ -25,21 +25,21 @@ def dataframe_limpieza2():
 @pytest.fixture()
 def dataframe_create_limpieza():
     return pd.DataFrame({
-    "store_type": ["A", "B", "C", "A", "B", "C"],
-    "product": ["Oil", "Milk", "Bread", "Milk", "Oil", "Bread"],
-    "sales": [100, 200, 150, 300, 250, 180],
-    "oil_price": [2.5, 2.7, 2.4, 2.8, 3.0, 2.9]
+        "id": [1, 2, 3],
+        "store_nbr": [1, 2, 3],
+        "date": ["2024-01-01", "2024-01-02", "2024-01-03"],
+        "sales": [100.5, 200.5, 300.5],
+        "family": ["Oil", "Milk", "Bread"]
     })
 
 ## FEATURES ## 
 
 @pytest.fixture()
 def dataframe_features():
-    df = pd.DataFrame({
-    "date": pd.date_range(start="2024-01-01", periods=10, freq="D"),
-    "sales": [120, 150, 135, 180, 200, 175, 220, 240, 210, 260],
-    "store": ["A", "B", "A", "B", "A", "B", "A", "B", "A", "B"]
-    })
-    df.set_index("date",inplace=True)\
-    return df
-
+    return pd.DataFrame({
+    "id": range(1, 11),
+    "store_nbr": range(1, 11),
+    "date": pd.date_range("2024-01-01", periods=10),
+    "sales": [120, 150, 135, 160, 180, 175, 220, 240, 210, 260],
+    "store": ["A", "B"] * 5
+})
