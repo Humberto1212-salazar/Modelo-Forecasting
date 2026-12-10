@@ -21,10 +21,10 @@ class limpieza:
 
     def create_dataframe(self):
         try:
-            dataframe = []
-
+            dataframe=[]
+            BASE_DIR = Path(__file__).resolve().parent.parent
             for rutas in range(0, 4):
-                ruta = f"../data/bronze/train{rutas}.parquet"
+                ruta = BASE_DIR / "data" / "bronze" / f"train{rutas}.parquet"
                 parque = pd.read_parquet(ruta)
                 dataframe.append(parque)
 
@@ -76,10 +76,11 @@ class limpieza:
         try:
             self.df.drop(columns=["id","store_nbr"],inplace=True)
             self.df.set_index("date", inplace=True)
-            semanal=(self.df.resample("W").sum().toframe())
+            semanal=self.df.resample("W").sum()
             semanal["log_sales"]=np.log1p(semanal[self.target])
             
             semanal2=semanal.copy()
+            self.df = semanal
             logging.info("Create_semanal Completado")
             return semanal2,semanal
 

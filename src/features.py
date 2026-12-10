@@ -10,7 +10,7 @@ class features:
         self.semanal=semanal
         self.semanal2=semanal2
 
-    def features(self):
+    def create_features(self):
         try:
             self.semanal["shift_1"]=self.semanal["log_sales"].shift(1)
             self.semanal["shift_2"]=self.semanal["log_sales"].shift(2)
@@ -30,8 +30,11 @@ class features:
     
     def guardar_silver(self):
         try:
-            self.semanal.to_parquet("../data/processed/semanal.parquet",index=True)
-            self.semanal2.to_parquet("../data/processed/semanal2.parquet",index=True)
+            ruta = Path("../data/processed")
+            ruta.mkdir(parents=True, exist_ok=True)
+
+            self.semanal.to_parquet(ruta / "semanal.parquet", index=True)
+            self.semanal2.to_parquet(ruta / "semanal2.parquet", index=True)
             logging.info("Guardar Silver Completado")
         except Exception as e:
             logging.error(f"Error Guardar Silver: {e}")
