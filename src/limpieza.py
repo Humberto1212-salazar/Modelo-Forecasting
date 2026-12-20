@@ -9,8 +9,8 @@ class limpieza:
     def __init__(self):
         self.df=None
         try: 
-            configure=Path(__file__).parent.parent / "configure.yaml"
-            with open(configure) as f:
+            configure=Path("/opt/airflow/configure.yaml")
+            with open(configure,"r") as f:
                 self.config=yaml.safe_load(f)
                 logging.info("Configuracion cargada correctamente")
             self.target=self.config["target"]
@@ -37,7 +37,6 @@ class limpieza:
 
     def memoria(self):
         try:
-            self.df.drop(columns=["id","store_nbr"],inplace=True)
             self.df["date"]=pd.to_datetime(self.df["date"])
             for col in self.df.columns:
                 if is_string_dtype(self.df[col]):
@@ -74,16 +73,24 @@ class limpieza:
 
     def create_semanal(self):
         try:
-            self.df.drop(columns=["id","store_nbr"],inplace=True)
+            self.df.drop(columns=["id", "store_nbr"], inplace=True)
             self.df.set_index("date", inplace=True)
-            semanal=self.df.resample("W").sum()
-            semanal["log_sales"]=np.log1p(semanal[self.target])
-            
-            semanal2=semanal.copy()
-            self.df = semanal
-            logging.info("Create_semanal Completado")
-            return semanal2,semanal
+            semanal = self.df.select_dtypes(include="number").resample("W").sum()
+            semanal["log_sales"] = np.log1p(semanal[self.target])
 
+            semanal2 = semanal.copy()
+
+            ruta = Path("/opt/airflow/data/processed")
+            ruta.mkdir(parents=True, exist_ok=True)
+
+            semanal.to_parquet(ruta / "semanal.parquet", index=True)
+            semanal2.to_parquet(ruta / "semanal2.parquet", index=True)
+
+            self.df = semanal
+
+            logging.info("Create_semanal completado y archivos guardados")
+
+            return semanal2, semanal
         except Exception as e:
-            logging.error(f"Error create_semanal: {e}")
+            logging.error(f"ERROR Create_semanal: {e}")
             raise
