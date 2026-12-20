@@ -6,12 +6,15 @@ import logging
 
 
 class features:
-    def __init__(self,semanal,semanal2):
-        self.semanal=semanal
-        self.semanal2=semanal2
+    def __init__(self):
+        ruta = Path("/opt/airflow/data/processed")
+
+        self.semanal = pd.read_parquet(ruta / "semanal.parquet")
+        
 
     def create_features(self):
         try:
+            self.semanal["diff_sales"] = self.semanal["log_sales"].diff()
             self.semanal["shift_1"]=self.semanal["log_sales"].shift(1)
             self.semanal["shift_2"]=self.semanal["log_sales"].shift(2)
             self.semanal["shift_3"]=self.semanal["log_sales"].shift(3)
@@ -27,14 +30,15 @@ class features:
 
         except Exception as e:
             logging.error(f"Error Features: {e}")
+            raise
     
     def guardar_silver(self):
         try:
-            ruta = Path("../data/processed")
+            ruta = Path("/opt/airflow/data/processed")
             ruta.mkdir(parents=True, exist_ok=True)
 
-            self.semanal.to_parquet(ruta / "semanal.parquet", index=True)
-            self.semanal2.to_parquet(ruta / "semanal2.parquet", index=True)
+            self.semanal.to_parquet(ruta / "semanal_features.parquet", index=True)
             logging.info("Guardar Silver Completado")
         except Exception as e:
             logging.error(f"Error Guardar Silver: {e}")
+            raise
