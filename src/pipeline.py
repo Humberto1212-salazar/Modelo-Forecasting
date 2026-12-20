@@ -14,14 +14,17 @@ logging.basicConfig(
 class Main:
     def __init__(self):
         self.df=None
+        self.semanal = None
+        self.semanal2 = None
 
     def clean_data(self):
         try:
-            limpieza_obj=limpieza(self.df)
+            limpieza_obj=limpieza()
             limpieza_obj.create_dataframe()
             limpieza_obj.memoria()
             limpieza_obj.rellenado_null()
             self.df=limpieza_obj.df
+            self.semanal2, self.semanal = limpieza_obj.create_semanal()
             logging.info("Clean_data Completado")
 
         except Exception as e:
@@ -30,9 +33,9 @@ class Main:
 
     def feature_engineering(self):
         try:
-            features_obj=features(self.df)
-            features_obj.feature_engineering()
-            self.df=features_obj.df
+            features_obj=features()
+            features_obj.create_features()
+            features_obj.guardar_silver()
             logging.info("Feature_engineering Completado")
 
         except Exception as e:
@@ -41,7 +44,7 @@ class Main:
 
     def modelos_train(self):
         try:
-            model=modelos(self.df)
+            model=modelos(self.semanal,self.semanal2)
             model.read_semanal()
             model.model_random()
             model.model_xboost()
@@ -64,4 +67,4 @@ def run():
 
 
 if __name__ == "__main__":
-     run()
+    run()
