@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-20T02:41:13.739563","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2026-12-20T02:41:13.739971","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/dags_pipeline.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2026-12-20T02:41:14.560904","level":"info","event":"Configuracion cargada correctamente","logger":"root"}
+{"timestamp":"2026-12-20T02:41:14.747763","level":"info","event":"Create_data Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:15.217512","level":"info","event":"Memoria Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:15.228189","level":"info","event":"Clean_data Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:15.228462","level":"info","event":"Bronze Airflow Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:15.230254","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator"}
