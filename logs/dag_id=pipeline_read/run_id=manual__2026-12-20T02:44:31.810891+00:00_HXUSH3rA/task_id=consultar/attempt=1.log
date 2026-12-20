@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-20T02:44:32.912958","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2026-12-20T02:44:32.913483","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/dags_pipeline.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2026-12-20T02:44:33.769270","level":"info","event":"YAML completado","logger":"root"}
+{"timestamp":"2026-12-20T02:44:33.770090","level":"info","event":"Secrets backends loaded for worker","count":1,"backend_classes":["EnvironmentVariablesBackend"],"logger":"supervisor"}
+{"timestamp":"2026-12-20T02:44:33.783531","level":"info","event":"Connection Retrieved 'postgres_pipeline'","logger":"airflow.hooks.base"}
+{"timestamp":"2026-12-20T02:44:42.612075","level":"info","event":"Read Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:44:42.612229","level":"info","event":"Consulta Airflow Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:44:42.612309","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator"}

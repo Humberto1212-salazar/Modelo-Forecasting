@@ -1,8 +1,9 @@
+apache-airflow-providers-postgres
+apache-airflow-providers-standard
 pandas
 numpy
-matplotlib
-seaborn
-PyYAML
-SQLAlchemy
-joblib
+scikit-learn
+pyarrow
 statsmodels
+joblib
+xgboost

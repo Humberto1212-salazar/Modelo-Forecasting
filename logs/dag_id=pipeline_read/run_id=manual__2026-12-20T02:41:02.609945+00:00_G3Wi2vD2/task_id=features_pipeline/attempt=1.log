@@ -1,0 +1,7 @@
+{"timestamp":"2026-12-20T02:41:15.775943","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2026-12-20T02:41:15.776477","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/dags_pipeline.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2026-12-20T02:41:16.608723","level":"error","event":"Error Features: 'NoneType' object is not subscriptable","logger":"root"}
+{"timestamp":"2026-12-20T02:41:16.608962","level":"error","event":"Error Guardar Silver: 'NoneType' object has no attribute 'to_parquet'","logger":"root"}
+{"timestamp":"2026-12-20T02:41:16.609040","level":"info","event":"Feature_engineering Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:16.609125","level":"info","event":"Features Airflow Completado","logger":"root"}
+{"timestamp":"2026-12-20T02:41:16.609503","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator"}

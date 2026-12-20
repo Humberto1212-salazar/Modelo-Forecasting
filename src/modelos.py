@@ -15,7 +15,7 @@ class modelos:
 
     def read_semanal(self):
         try:
-            self.semanal=pd.read_parquet("../data/processed/semanal.parquet")
+            self.semanal=pd.read_parquet("../data/processed/semanal_features.parquet")
             self.semanal2=pd.read_parquet("../data/processed/semanal2.parquet")
             logging.info("Read_semanal Completado")
             return self.semanal,self.semanal2
